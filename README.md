@@ -11,6 +11,10 @@
 
 Zhao S., Zhang J., Mi Y., Quan B., Hu Z., Zhong X., Xu Y., Cai S., Li X., Wei P., Chen W., Zhu Y., Tang J., Li D. "Inhibition of circulating glycocholic acid-regulated signaling potentiates immune checkpoint therapy in colorectal cancer." *Nature Communications* 2026; 17: 4893. [doi:10.1038/s41467-026-71403-1](https://doi.org/10.1038/s41467-026-71403-1) · [Europe PMC](https://europepmc.org/article/PMC/PMC13230736).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 `PMC13230736-ihc-scores-gca.csv` is rows 1501–1503 of `Sheet1` in `41467_2026_71403_MOESM6_ESM.xlsx` (the Source Data file; block heading "S10"), transcribed as stored with `transcribe.py`: one line per patient (columns B to KW), with the three rows `GCA`, `SOX14(IHC)` and `DHHC9(IHC)`. The `GCA` row is sorted in descending order (278.3 to 52.1); the scores are integers from 1 to 12.
@@ -175,7 +179,3 @@ cd rngdetect_replay_kit && python replay.py && Rscript replay.R
 ```
 
 **Funding stated** (Acknowledgements). "The authors would like to acknowledge the following funding sources for supporting this work: National Nature Science Foundation of China (81972293, 82473078, DWL); National Nature Science Foundation of China (82003088, SLZ); National Nature Science Foundation of China (82273240, 82573187, PW); Shanghai Rising-Star Program (22QA1401800, SLZ); Program of Shanghai Academic/Technology Research Leader (22XD1420500, DWL); Intramural Research Program of NIH, NIDCR, USA (WJC)."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
