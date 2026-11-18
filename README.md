@@ -175,3 +175,7 @@ cd rngdetect_replay_kit && python replay.py && Rscript replay.R
 ```
 
 **Funding stated** (Acknowledgements). "The authors would like to acknowledge the following funding sources for supporting this work: National Nature Science Foundation of China (81972293, 82473078, DWL); National Nature Science Foundation of China (82003088, SLZ); National Nature Science Foundation of China (82273240, 82573187, PW); Shanghai Rising-Star Program (22QA1401800, SLZ); Program of Shanghai Academic/Technology Research Leader (22XD1420500, DWL); Intramural Research Program of NIH, NIDCR, USA (WJC)."
+
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
