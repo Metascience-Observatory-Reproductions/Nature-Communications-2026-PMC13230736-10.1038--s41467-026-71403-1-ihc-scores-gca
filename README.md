@@ -28,15 +28,43 @@ What the paper says about them:
 
 ## Finding
 
-A program consistent with the numbers (R):
+A complete R program consistent with the numbers (it prints the 308 generated scores of each row):
 
 ```r
+# serum GCA of the 308 patients, as printed in the Source Data (row 'GCA', columns B to KW)
+GCA <- c(
+  278.3, 277.1, 277.1, 276.8, 275.8, 274.2, 273.5, 273.4, 272.8, 272.7, 272.6, 270.8, 270.1, 269.7,
+  269.6, 269.2, 268.3, 268.3, 267.7, 267.6, 266.9, 266.7, 266.4, 266, 265.8, 265.8, 265.5, 264.9,
+  264.4, 264.1, 263.8, 263.1, 262.6, 261.8, 261.5, 261.3, 260.1, 258.7, 257.3, 256.7, 256.6, 255.9,
+  255.2, 254.4, 253.6, 253.6, 252.7, 251.5, 251.3, 250.4, 249.9, 249.3, 248.3, 247.7, 246.4, 245,
+  244.1, 243.6, 242.5, 241.9, 241.2, 239.9, 238.7, 237.8, 237, 235.5, 234.7, 233.3, 231.8, 230.4,
+  229.6, 228.3, 227.9, 227.5, 226.1, 224.9, 224.7, 224.3, 223, 221.6, 220.8, 219.3, 218.7, 217.1,
+  216.6, 215.4, 213.8, 213.1, 212.5, 210.9, 209.6, 208.3, 207.7, 206.4, 204.8, 203.5, 202.6, 201.2,
+  200.7, 200.2, 199.1, 198.6, 198.5, 197.9, 196.5, 195.3, 193.6, 191.1, 189.7, 188.2, 186.6, 185.4,
+  184.9, 183.2, 179, 176.9, 174.4, 172.5, 171.1, 169.9, 168.4, 168, 166.8, 165.7, 164.2, 163.6,
+  162.4, 161.8, 160.6, 159.3, 157.5, 156.2, 154.7, 153.9, 145.8, 141.6, 138.5, 135.1, 132.7, 129.5,
+  125.7, 122.5, 119.8, 116.7, 112.4, 109.3, 107.8, 103.4, 101.5, 100.3, 99.9, 98.6, 97.5, 96.8,
+  96.5, 95.2, 94.6, 94.3, 93.6, 93.3, 92.8, 92.5, 92, 91.6, 91.2, 90.9, 90.5, 90.1,
+  89.6, 89.3, 89, 88.7, 88.4, 88, 87.7, 87.6, 87.2, 86.7, 86.3, 86.1, 86, 85.9,
+  85.7, 84.8, 84.5, 84.2, 83.7, 83.3, 82.8, 82.3, 81.9, 81.6, 81.5, 81, 80.6, 80.3,
+  79.6, 79.2, 78.7, 78.2, 77.6, 77.2, 76.8, 76.5, 75.6, 75.4, 74.7, 74.3, 73.9, 73.4,
+  72.6, 72.2, 71.8, 71.5, 70.8, 70.7, 69.9, 69.4, 69, 68.7, 68.7, 68, 67.7, 67.5,
+  66.9, 66.6, 65.9, 65.3, 64.6, 64.1, 63.7, 63.7, 63.5, 63.5, 63.4, 63.3, 63.2, 63.2,
+  63.2, 63.1, 63.1, 63.1, 63, 63, 63, 63, 62.9, 62.8, 62.8, 62.6, 62.6, 62.6,
+  62.5, 62.5, 62.5, 62.3, 62.3, 62.3, 62.3, 62.3, 62.2, 62.2, 62.1, 62.1, 62.1, 62,
+  62, 61.9, 61.9, 61.8, 61.8, 61.7, 61.6, 61.6, 61.5, 61.4, 61.4, 61.4, 61.4, 61.4,
+  61.3, 61.2, 61.2, 61.1, 61.1, 61, 60.8, 60.8, 60.6, 60.5, 60.2, 60.2, 60.1, 60,
+  59.8, 59.2, 59.1, 59, 58.7, 58.6, 58.3, 57.6, 57.3, 56.9, 56.5, 55.6, 54.3, 52.1
+)
+
 set.seed(123)
-junk <- rnorm(5236)                 # 17 blocks of 308 draws, not matched to any published row
+junk <- rnorm(5236)                 # positions 0-5235 (17 blocks of 308 draws), not matched to any published row
 z1 <- rnorm(308)                    # positions 5236-5543
 z2 <- rnorm(308)                    # positions 5544-5851
 SOX14 <- round(3.3415 + GCA / 60 + 5 / 3 * z1)
 DHHC9 <- round(4.04 + 0.014 * GCA + 1.53 * z2)
+print(SOX14)                        # row 'SOX14(IHC)', columns B to KW
+print(DHHC9)                        # row 'DHHC9(IHC)', columns B to KW
 ```
 
 - Each row is a linear function of the patient's GCA value plus a normal draw, rounded to an integer. The normal draws are in patient order (column B first).
@@ -85,7 +113,7 @@ DHHC9 <- round(4.04 + 0.014 * GCA + 1.53 * z2)
 ## Not explained
 
 - The exact program and parameters of the authors. The region in item 2 is not a single point, and the unrounded values' span of 1–12 suggests a scaling or clipping step that was not identified.
-- The origin of the `GCA` row. It is not reproduced by this stream, and nothing here says how it was obtained.
+- The origin of the `GCA` row. It is not reproduced by this stream. The Methods describe bile-acid measurements for cohorts I and II but do not say how serum GCA was measured for the 308 patients of Cohort III.
 - The 5,236 draws before the first block (17 whole blocks of 308) and the draws after 5851: no other row of the workbook matched them in the screen (it tested 919 sequences of the workbook; only these two rows matched).
 - Other sheets or blocks of the Source Data file were not shown to come from this stream; the screen reported none.
 
